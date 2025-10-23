@@ -1,0 +1,52 @@
+# 1. Convert user input to all caps
+phrase = input("User phrase: ")
+print(phrase.upper())
+
+# 2. Add two numbers
+try:
+    num1 = float(input("Number 1: "))
+    num2 = float(input("Number 2: "))
+    print(num1 + num2)
+except ValueError:
+    print("Please enter valid numbers.")
+
+# 3. Add unknown amount of numbers
+total = 0
+while True:
+    try:
+        num = float(input("Number: "))
+        total += num
+    except ValueError:
+        print("Please enter a valid number.")
+        continue
+    cont = input("Another number? (y/n) ").strip().lower()
+    if cont != "y":
+        break
+print(total)
+
+# 4. Random number between 0 and user’s number
+import random
+while True:
+    try:
+        max_num = int(input("Max Number: "))
+        print(random.randint(0, max_num))
+    except ValueError:
+        print("Please enter a valid integer.")
+        continue
+    again = input("New Number (y/n)? ").strip().lower()
+    if again != "y":
+        break
+
+# 5. 10 random numbers - even = RIGHT, odd = LEFT
+left_count = 0
+right_count = 0
+for _ in range(10):
+    num = random.randint(0, 100)
+    if num % 2 == 0:
+        print(num, "- Output: RIGHT")
+        right_count += 1
+    else:
+        print(num, "- Output: LEFT")
+        left_count += 1
+print("Left:", left_count)
+print("Right:", right_count)
